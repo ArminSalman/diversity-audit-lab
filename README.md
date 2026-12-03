@@ -8,29 +8,6 @@ A capstone research prototype for investigating diversity degradation in few-ste
 - [Round 1 progress report](output/pdf/Armin_Salman_Round_1_Progress_Report.pdf)
 - [Code and evidence archive](output/Armin_Salman_Round_1_Code_and_Evidence.zip)
 
-## Run the application
-
-With Python 3.10+ installed, run these commands from the project directory:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Open the local address displayed in the terminal. Streamlit applies its default per-file upload limit. A future version should use disk-based batch processing for large research datasets.
-
-## Inputs
-
-Manifest CSV: `model,steps,prompt_id,seed,filename`, with an optional `prompt` column.
-Every filename and model/steps/prompt/seed record must be unique. Uploaded image filenames must match the manifest.
-
-Metrics CSV: `model,steps` and at least one of `fid,clip_score,coverage,vendi,lpips`. Provide one row per model/steps condition. Only compare results calculated using the same experimental protocol.
-
-## Scientific limitations
-
-This version does not calculate research metrics. Duplicate detection measures exact pixel equality after RGB conversion; it does not establish perceptual similarity, mode dropping, or generation quality. CSV charts are not statistical significance tests. No demo metrics or fabricated scores are included.
-
 ## Prepare the research manifests
 
 Download the [COCO 2017 train/val annotations](https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip) and save the archive under `data/coco/`. The planner uses `annotations/captions_val2017.json` directly from the archive. COCO annotations are provided by the [COCO Consortium under CC BY 4.0](https://cocodataset.org/dataset/termsofuse.htm).
@@ -54,7 +31,7 @@ $env:HF_HOME = Join-Path $PWD 'data/huggingface'
 .\data\pilot-venv\Scripts\python.exe -m src.pilot data/plans/coco-val2017-300/pilot.csv data/pilot/turbo-4steps --steps 4
 ```
 
-Each command uses one pilot prompt, nine seeds and the first repetition by default. Outputs include PNGs, `measurements.csv` with synchronized inference times, actual UNet forward passes, and PyTorch peak allocated and reserved VRAM, and `run.json` with the scheduler, checkpoint, package versions and manifest checksum. Time to download or load the model is recorded separately from per-image inference. The first inference is flagged to account for startup overhead. Use a new output directory for each run. A dashboard upload should contain the images and measurement rows from a single repetition.
+Each command uses one pilot prompt, nine seeds and the first repetition by default. Outputs include PNGs, `measurements.csv` with synchronized inference times, actual UNet forward passes, and PyTorch peak allocated and reserved VRAM, and `run.json` with the scheduler, checkpoint, package versions and manifest checksum. Time to download or load the model is recorded separately from per-image inference. The first inference is flagged to account for startup overhead. Use a new output directory for each run.
 
 ## Run the paired SD 2.1 base condition and Stage A copy control
 
@@ -66,6 +43,10 @@ Use the same pilot plan and the same prompt count in all three runs. Use `--prom
 ```
 
 The control records each output slot's source image in `mapping.csv`. It preserves nine slots per prompt and draws an anchor and replacement set separately for each nonzero level. `summary.csv` counts distinct RGB pixel digests within each prompt and level, including the untouched control. The source PNGs are reused through the mapping.
+
+## Scientific limitations
+
+The GPU pilot measures runtime, VRAM use, and UNet forward passes. The Stage A control counts exact RGB-pixel duplicates. These checks do not measure perceptual similarity or generation quality, establish mode dropping, or test statistical significance. The pilot does not report FID, CLIP score, coverage, Vendi, or LPIPS.
 
 ## Validation
 

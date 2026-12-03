@@ -1,7 +1,7 @@
 # Five-week implementation plan
 
-1. **Infrastructure and pilot:** Build the dashboard, manifest contract, and data records. Then measure GPU/VRAM usage and generation time using 20–50 prompts × 9 seeds. Deliverable: a working pilot and measured compute budget.
-2. **Reference data and controlled experiments:** Create a separate reference split. Implement global cluster dropping and intra-prompt duplication protocols. Do not describe the intervention rate as the actual percentage of diversity loss. Deliverable: reproducible Stage A experiments.
+1. **Infrastructure and pilot:** Prepare the COCO job manifests and measure VRAM and timing for the 20 reserved prompts × 9 seeds × 3 repetitions across the six conditions. Deliverable: a working pilot and measured compute budget.
+2. **Reference data and controlled experiments:** Index the fixed 5,000-image COCO 2017 validation reference pool. Implement separate SwAV clustering for global interventions and exact/near duplicate protocols within prompts. Deliverable: reproducible Stage A experiments with recorded intervention levels and actual removed mass.
 3. **Model experiments and metric engines:** Generate LCM and SD-Turbo outputs using fixed prompts and seeds. Cache Inception/CLIP/DINO features and integrate validated metric implementations. Deliverable: real results for each model/step condition.
 4. **Statistics:** Implement prompt-level paired bootstrap, confidence intervals, metric direction conflicts, and selected ablation experiments. Deliverable: plots with uncertainty estimates.
 5. **Submission:** Complete the report, code documentation, a small reproducibility experiment, and presentation. Reserve the final two days for corrections.
@@ -18,6 +18,6 @@ Extended scope: Precision/Recall/Density, all backbone comparisons, CFG ablation
 
 ## Hardware and open decisions
 
-User-reported GPU: NVIDIA RTX 3070 Ti with approximately 8 GB VRAM. The initial pilot will verify actual VRAM capacity and measure single-image generation, suitable resolution, and runtime. Load models sequentially and run generation and feature extraction in separate stages. Choose the full experiment size based on the pilot results; do not transfer the proposal's runtime estimate for a 24 GB GPU to this card.
+`nvidia-smi` reported an NVIDIA GeForce RTX 3070 Ti Laptop GPU with 8,192 MiB VRAM. The pilot measures per-image inference time and VRAM at 512 × 512, batch size 1. Load models sequentially and run generation and feature extraction in separate stages.
 
-Confirm daily availability, submission date, and the supervisor's required experiment scope before the initial pilot. The full grid of 8 conditions × 2,000 prompts × 9 seeds requires 144,000 images, excluding CFG variations.
+The revised proposal plans 3,240 pilot outputs and 48,600 main outputs across six conditions. Choose between 300 main prompts and the 150-prompt fallback (24,300 main outputs) using the pilot timing, before running main generation. Checkpoint verification, metric thresholds and supervisor agreement on equivalence margins remain open before the main experiments.

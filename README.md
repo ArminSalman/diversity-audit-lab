@@ -2,6 +2,10 @@
 
 A capstone research prototype for investigating diversity degradation in few-step diffusion models.
 
+## Round 2 pilot analysis
+
+[Reproduce the measurements](round2/README.md) or inspect [prompt scores](round2/metrics.csv), [bandwidth checks](round2/sensitivity.csv), [timings](round2/timing.csv) and [experiment plans](round2/plans/). The scripts reuse the 81 archived PNGs. The complete main experiment is pending.
+
 ## Round 1 materials
 
 - [Revised project proposal](output/pdf/Armin_Salman_Capstone_Revised_Proposal_3_Pages.pdf)
@@ -46,7 +50,7 @@ The control records each output slot's source image in `mapping.csv`. It preserv
 
 ## Scientific limitations
 
-The GPU pilot measures runtime, VRAM use, and UNet forward passes. The Stage A control counts exact RGB-pixel duplicates. These checks do not measure perceptual similarity or generation quality, establish mode dropping, or test statistical significance. The pilot does not report FID, CLIP score, coverage, Vendi, or LPIPS.
+The GPU pilot measures runtime, VRAM use, and UNet forward passes. The Stage A control counts exact RGB-pixel duplicates. These checks do not measure perceptual similarity or generation quality, establish mode dropping, or test statistical significance. Round 2 adds DINOv2 Vendi and LPIPS on three pilot prompts. FID, CLIPScore and Coverage remain pending.
 
 ## Validation
 

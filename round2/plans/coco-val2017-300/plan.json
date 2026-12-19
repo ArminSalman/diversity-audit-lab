@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dataset": "COCO 2017 validation",
+  "captions_member": "annotations/captions_val2017.json",
+  "captions_sha256": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9",
+  "master_seed": 20261202,
+  "repetitions": 3,
+  "seeds_per_prompt": 9,
+  "pilot_prompts": 20,
+  "main_prompts": 300,
+  "reference_images": 5000,
+  "pilot_jobs": 3240,
+  "main_jobs": 48600
+}

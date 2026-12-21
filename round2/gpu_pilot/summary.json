@@ -1,0 +1,68 @@
+[
+  {
+    "model": "lcm-lora-sd15",
+    "steps": 2,
+    "completed": 540,
+    "inference_median": 0.3925714000000653,
+    "e2e_mean": 0.44445266641929354,
+    "vram_peak": 2814.71728515625,
+    "max_temp": 82,
+    "png_bytes": 239844058,
+    "measured_seconds": 240.19887369999924
+  },
+  {
+    "model": "lcm-lora-sd15",
+    "steps": 4,
+    "completed": 540,
+    "inference_median": 0.607830100000001,
+    "e2e_mean": 0.6485874148422951,
+    "vram_peak": 2814.71728515625,
+    "max_temp": 87,
+    "png_bytes": 238818107,
+    "measured_seconds": 350.279878899997
+  },
+  {
+    "model": "sd-turbo",
+    "steps": 1,
+    "completed": 540,
+    "inference_median": 0.2317260999998325,
+    "e2e_mean": 0.26678548831168225,
+    "vram_peak": 3098.60986328125,
+    "max_temp": 85,
+    "png_bytes": 245241906,
+    "measured_seconds": 144.1959165999965
+  },
+  {
+    "model": "sd-turbo",
+    "steps": 4,
+    "completed": 540,
+    "inference_median": 0.41316809999989346,
+    "e2e_mean": 0.44726623358070633,
+    "vram_peak": 3098.60986328125,
+    "max_temp": 85,
+    "png_bytes": 268811938,
+    "measured_seconds": 241.56285330000082
+  },
+  {
+    "model": "sd15",
+    "steps": 25,
+    "completed": 540,
+    "inference_median": 2.4600401999975077,
+    "e2e_mean": 2.7222106951675307,
+    "vram_peak": 2675.38037109375,
+    "max_temp": 86,
+    "png_bytes": 241340612,
+    "measured_seconds": 1478.8313862001346
+  },
+  {
+    "model": "sd21",
+    "steps": 25,
+    "completed": 540,
+    "inference_median": 2.589829000000009,
+    "e2e_mean": 2.6270569690166963,
+    "vram_peak": 3099.06689453125,
+    "max_temp": 86,
+    "png_bytes": 229626812,
+    "measured_seconds": 1418.5390179999993
+  }
+]

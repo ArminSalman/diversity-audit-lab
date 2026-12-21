@@ -1,0 +1,29 @@
+{
+  "pilot_hours": 1.0760022018611466,
+  "benchmark": {
+    "groups": 12,
+    "dino_seconds_per_image": 0.019501360185186226,
+    "lpips_seconds_per_pair": 0.00488432615740656
+  },
+  "projections": {
+    "300": {
+      "main_generation_hours": 16.101808801510956,
+      "dino_hours": 0.5243699072016741,
+      "lpips_hours": 0.7033429666665446,
+      "metric_budget_hours": 20,
+      "total_hours": 44.61337320404652,
+      "projected_png_bytes": 21955251495.0
+    },
+    "150": {
+      "main_generation_hours": 8.050904400755478,
+      "dino_hours": 0.2757275648405497,
+      "lpips_hours": 0.3516714833332723,
+      "metric_budget_hours": 20,
+      "total_hours": 34.95228792313995,
+      "projected_png_bytes": 10977625747.5
+    }
+  },
+  "selected_prompts": 300,
+  "total_images": 3240,
+  "metric_budget_method": "20 h original reserve or measured DINO+LPIPS projection, whichever is larger. Remaining global metrics are not timed."
+}

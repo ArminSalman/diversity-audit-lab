@@ -1,0 +1,50 @@
+{
+  "device": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "cuda": "11.8",
+  "gpu_status": "75, 512.74, NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "packages": {
+    "torch": "2.7.1+cu118",
+    "diffusers": "0.35.2",
+    "transformers": "4.56.2",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1"
+  },
+  "scheduler": "LCMScheduler",
+  "scheduler_config": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "original_inference_steps": 50,
+    "clip_sample": false,
+    "clip_sample_range": 1.0,
+    "set_alpha_to_one": false,
+    "steps_offset": 1,
+    "prediction_type": "epsilon",
+    "thresholding": false,
+    "dynamic_thresholding_ratio": 0.995,
+    "sample_max_value": 1.0,
+    "timestep_spacing": "leading",
+    "timestep_scaling": 10.0,
+    "rescale_betas_zero_snr": false,
+    "_use_default_values": [
+      "original_inference_steps",
+      "clip_sample_range",
+      "thresholding",
+      "timestep_scaling",
+      "timestep_spacing",
+      "prediction_type",
+      "rescale_betas_zero_snr",
+      "sample_max_value",
+      "dynamic_thresholding_ratio"
+    ],
+    "skip_prk_steps": true,
+    "_class_name": "LCMScheduler",
+    "_diffusers_version": "0.6.0"
+  },
+  "manifest_sha256": "845beac4ce123abbae6086209892be9a65d1b2e50bfd2f6536fec48a51c83b02",
+  "load_seconds": 2.536466500000074,
+  "model": "lcm-lora-sd15",
+  "steps": 4
+}

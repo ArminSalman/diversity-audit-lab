@@ -6,6 +6,8 @@ A capstone research prototype for investigating diversity degradation in few-ste
 
 [Reproduce the measurements](round2/README.md) or inspect [prompt scores](round2/metrics.csv), [bandwidth checks](round2/sensitivity.csv), [timings](round2/timing.csv) and [experiment plans](round2/plans/). The scripts reuse the 81 archived PNGs. The complete main experiment is pending.
 
+The completed six-setting GPU pilot contains 3,240 verified PNG records. See [benchmark results](round2/gpu_pilot/verified_summary.csv), [budget decision](round2/gpu_pilot/budget.json), and [reproducible GPU workflow](round2/README.md). The 300-prompt main scope is selected (48,600 production outputs).
+
 ## Round 1 materials
 
 - [Revised project proposal](output/pdf/Armin_Salman_Capstone_Revised_Proposal_3_Pages.pdf)
